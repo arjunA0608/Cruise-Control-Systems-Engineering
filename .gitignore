@@ -1,0 +1,10 @@
+# MATLAB / Simulink generated artifacts
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mex*
+*.slx.original
+# Operating system files
+.DS_Store
+Thumbs.db
