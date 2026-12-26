@@ -6,9 +6,17 @@ A systems engineering project investigating closed-loop vehicle speed control, o
 
 ## Model overview
 
-The Simulink model contains a PID controller, vehicle longitudinal dynamics, actuator limits, and a Stateflow chart for the Off, Standby, and Cruise modes. The chart processes driver inputs for setting and resuming speed, increasing the speed setpoint, and braking.
+The Simulink model contains a PI speed controller (implemented using a PID block with zero derivative gain), vehicle longitudinal dynamics, actuator limits, and a Stateflow chart for the Off, Standby, and Cruise modes. The chart processes driver inputs for setting and resuming speed, increasing the speed setpoint, and braking.
 
 The project investigates how a cruise control system responds to hill disturbances and faults affecting feedback and actuation.
+
+## System requirements and verification planning
+
+The [cruise control requirements workbook](Requirements/CruiseControl_Requirements_rev_1.xlsx) contains 33 requirements, each with a planned verification method and approach. It covers interfaces, operating-mode transitions, speed-control performance, model implementation, driver indication, safety, and robustness.
+
+Examples include a steady-state speed error of no more than 0.5 m/s on flat road (2.3.1), brake priority across all modes (2.6.1), and transition to Standby when an implausible speed measurement is detected (2.6.3).
+
+All eight distinct requirement paragraph references in the FMEA match entries in the requirements workbook. These references support traceability; verification is not implied to be complete.
 
 ## Fault injection and FMEA
 
@@ -45,6 +53,7 @@ After the injection, the vehicle speed settles near 22.6 m/s while the cruise mo
 
 ## Repository contents
 
+- [Cruise control requirements and verification approaches](Requirements/CruiseControl_Requirements_rev_1.xlsx)
 - [Simulink model](Simulink/CarUphill.slx)
 - [FMEA and rating scales](Safety/CruiseControl_FMEA_rev_1.xlsx)
 - [Simulation results](Verification/Simulation_Results)
@@ -65,8 +74,8 @@ The model was saved in MATLAB R2026b Update 3. MATLAB, Simulink, and Stateflow a
 
 ## Next steps
 
-- Document system requirements and link them to FMEA requirement references.
-- Export numerical simulation data and define acceptance criteria.
+- Execute planned verification approaches and record pass/fail results against the documented acceptance criteria.
+- Export numerical simulation data to support requirement verification.
 - Implement and verify sensor fault detection and safe mode transition.
 - Evaluate remaining failure modes and update the FMEA with measured results.
 
